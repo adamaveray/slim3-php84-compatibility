@@ -490,7 +490,7 @@ class Request extends Message implements ServerRequestInterface
         } else {
             $basePath = '';
         }
-        $path = $this->uri->getPath();
+        $path = $this->uri->getPath() ?? '';
         $path = $basePath . '/' . ltrim($path, '/');
 
         $query = $this->uri->getQuery();
@@ -1016,7 +1016,7 @@ class Request extends Message implements ServerRequestInterface
         // Check if this specific media type has a parser registered first
         if (!isset($this->bodyParsers[$mediaType])) {
             // If not, look for a media type with a structured syntax suffix (RFC 6839)
-            $parts = explode('+', $mediaType);
+            $parts = explode('+', $mediaType ?? '');
             if (count($parts) >= 2) {
                 $mediaType = 'application/' . $parts[count($parts)-1];
             }
@@ -1188,7 +1188,7 @@ class Request extends Message implements ServerRequestInterface
      *
      * @return mixed[]
      */
-    public function getParams(array $only = null)
+    public function getParams(?array $only = null)
     {
         $params = $this->getQueryParams();
         $postParams = $this->getParsedBody();
@@ -1208,7 +1208,7 @@ class Request extends Message implements ServerRequestInterface
 
         return $params;
     }
-    
+
     private static function disableXmlEntityLoader($disable)
     {
         if (\LIBXML_VERSION >= 20900) {

@@ -128,13 +128,13 @@ class Uri implements UriInterface
     /**
      * Create new Uri from string.
      *
-     * @param  string $uri Complete Uri string (i.e., https://user:pass@host:443/path?query).
+     * @param  string|\Stringable $uri Complete Uri string (i.e., https://user:pass@host:443/path?query).
      *
      * @return self
      */
     public static function createFromString($uri)
     {
-        if (!is_string($uri) && !method_exists($uri, '__toString')) {
+        if (!is_string($uri) && (!is_object($uri) || !method_exists($uri, '__toString'))) {
             throw new InvalidArgumentException('Uri must be a string');
         }
 
@@ -170,11 +170,11 @@ class Uri implements UriInterface
 
         // Authority: Host and Port
         if ($env->has('HTTP_HOST')) {
-            $host = $env->get('HTTP_HOST');
+            $host = $env->get('HTTP_HOST') ?? '';
             // set a port default
             $port = null;
         } else {
-            $host = $env->get('SERVER_NAME');
+            $host = $env->get('SERVER_NAME') ?? '';
             // set a port default
             $port = (int)$env->get('SERVER_PORT', 80);
         }
@@ -280,7 +280,7 @@ class Uri implements UriInterface
     /**
      * Filter Uri scheme.
      *
-     * @param  string $scheme Raw Uri scheme.
+     * @param  string|\Stringable $scheme Raw Uri scheme.
      * @return string
      *
      * @throws InvalidArgumentException If the Uri scheme is not a string.
@@ -294,7 +294,7 @@ class Uri implements UriInterface
             'http' => true,
         ];
 
-        if (!is_string($scheme) && !method_exists($scheme, '__toString')) {
+        if (!is_string($scheme) && (!is_object($scheme) || !method_exists($scheme, '__toString'))) {
             throw new InvalidArgumentException('Uri scheme must be a string');
         }
 
@@ -686,7 +686,7 @@ class Uri implements UriInterface
      *
      * An empty query string value is equivalent to removing the query string.
      *
-     * @param string $query The query string to use with the new instance.
+     * @param string|\Stringable $query The query string to use with the new instance.
      *
      * @return self A new instance with the specified query string.
      *
@@ -694,7 +694,7 @@ class Uri implements UriInterface
      */
     public function withQuery($query)
     {
-        if (!is_string($query) && !method_exists($query, '__toString')) {
+        if (!is_string($query) && (!is_object($query) || !method_exists($query, '__toString'))) {
             throw new InvalidArgumentException('Uri query must be a string');
         }
         $query = ltrim((string)$query, '?');
@@ -718,7 +718,7 @@ class Uri implements UriInterface
             function ($match) {
                 return rawurlencode($match[0]);
             },
-            $query
+            $query ?? ''
         );
     }
 
@@ -755,13 +755,13 @@ class Uri implements UriInterface
      *
      * An empty fragment value is equivalent to removing the fragment.
      *
-     * @param string $fragment The fragment to use with the new instance.
+     * @param string|\Stringable $fragment The fragment to use with the new instance.
      *
      * @return static A new instance with the specified fragment.
      */
     public function withFragment($fragment)
     {
-        if (!is_string($fragment) && !method_exists($fragment, '__toString')) {
+        if (!is_string($fragment) && (!is_object($fragment) || !method_exists($fragment, '__toString'))) {
             throw new InvalidArgumentException('Uri fragment must be a string');
         }
         $fragment = ltrim((string)$fragment, '#');

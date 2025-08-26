@@ -7,20 +7,19 @@
 
 namespace Slim\Tests;
 
-use PHPUnit_Framework_TestCase;
 use Slim\CallableResolver;
 use Slim\Container;
 use Slim\Tests\Mocks\CallableTest;
 use Slim\Tests\Mocks\InvokableTest;
 
-class CallableResolverTest extends PHPUnit_Framework_TestCase
+class CallableResolverTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var Container
      */
     private $container;
 
-    public function setUp()
+    public function setUp(): void
     {
         CallableTest::$CalledCount = 0;
         InvokableTest::$CalledCount = 0;
