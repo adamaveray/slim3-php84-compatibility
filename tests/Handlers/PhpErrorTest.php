@@ -83,80 +83,6 @@ class PhpErrorTest extends \Slim\Tests\TestCase
     }
 
     /**
-     * Test invalid method returns the correct code and content type
-     *
-     * @requires PHP 5.0
-     * @dataProvider phpErrorProvider
-     */
-    public function testPhpError5($acceptHeader, $contentType, $startOfBody)
-    {
-        $this->skipIfPhp70();
-        $error = new PhpError();
-
-        /** @var Throwable $throwable */
-        $throwable = $this->getMock(
-            '\Throwable',
-            ['getCode', 'getMessage', 'getFile', 'getLine', 'getTraceAsString', 'getPrevious']
-        );
-
-        $res = $error->__invoke($this->getRequest('GET', $acceptHeader), new Response(), $throwable);
-
-        $this->assertSame(500, $res->getStatusCode());
-        $this->assertSame($contentType, $res->getHeaderLine('Content-Type'));
-        $this->assertEquals(0, strpos((string)$res->getBody(), $startOfBody));
-    }
-
-    /**
-     * Test invalid method returns the correct code and content type
-     *
-     * @dataProvider phpErrorProvider
-     */
-    public function testPhpErrorDisplayDetails5($acceptHeader, $contentType, $startOfBody)
-    {
-        $this->skipIfPhp70();
-
-        $error = new PhpError(true);
-
-        /** @var Throwable $throwable */
-        $throwable = $this->getMock(
-            '\Throwable',
-            ['getCode', 'getMessage', 'getFile', 'getLine', 'getTraceAsString', 'getPrevious']
-        );
-
-        $throwablePrev = clone $throwable;
-
-        $throwable->method('getCode')->will($this->returnValue(1));
-        $throwable->method('getMessage')->will($this->returnValue('Oops'));
-        $throwable->method('getFile')->will($this->returnValue('test.php'));
-        $throwable->method('getLine')->will($this->returnValue('1'));
-        $throwable->method('getTraceAsString')->will($this->returnValue('This is error'));
-        $throwable->method('getPrevious')->will($this->returnValue($throwablePrev));
-
-        $res = $error->__invoke($this->getRequest('GET', $acceptHeader), new Response(), $throwable);
-
-        $this->assertSame(500, $res->getStatusCode());
-        $this->assertSame($contentType, $res->getHeaderLine('Content-Type'));
-        $this->assertEquals(0, strpos((string)$res->getBody(), $startOfBody));
-    }
-
-    /**
-     * @requires PHP 5.0
-     * @expectedException UnexpectedValueException
-     */
-    public function testNotFoundContentType5()
-    {
-        $this->skipIfPhp70();
-        $errorMock = $this->getMock(PhpError::class, ['determineContentType']);
-        $errorMock->method('determineContentType')
-            ->will($this->returnValue('unknown/type'));
-
-        $throwable = $this->getMockBuilder('Throwable')->getMock();
-        $req = $this->getMockBuilder('Slim\Http\Request')->disableOriginalConstructor()->getMock();
-
-        $errorMock->__invoke($req, new Response(), $throwable);
-    }
-
-    /**
      * @param string $method
      *
      * @return PHPUnit_Framework_MockObject_MockObject|Request
@@ -167,15 +93,5 @@ class PhpErrorTest extends \Slim\Tests\TestCase
         $req->expects($this->once())->method('getHeaderLine')->will($this->returnValue($acceptHeader));
 
         return $req;
-    }
-
-    /**
-     * @return mixed
-     */
-    protected function skipIfPhp70()
-    {
-        if (version_compare(PHP_VERSION, '7.0', '>=')) {
-            $this->markTestSkipped();
-        }
     }
 }

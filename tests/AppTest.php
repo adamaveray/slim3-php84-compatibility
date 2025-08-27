@@ -2357,25 +2357,6 @@ class AppTest extends \Slim\Tests\TestCase
         $this->assertTrue($result);
     }
 
-    public function testHandlePhpError()
-    {
-        $this->skipIfPhp70();
-        $method = new ReflectionMethod('Slim\App', 'handlePhpError');
-
-        $throwable = $this->getMock(
-            '\Throwable',
-            ['getCode', 'getMessage', 'getFile', 'getLine', 'getTraceAsString', 'getPrevious']
-        );
-        $req = $this->getMockBuilder('Slim\Http\Request')->disableOriginalConstructor()->getMock();
-        $res = new Response();
-
-        $res = $method->invoke(new App(), $throwable, $req, $res);
-
-        $this->assertSame(500, $res->getStatusCode());
-        $this->assertSame('text/html', $res->getHeaderLine('Content-Type'));
-        $this->assertEquals(0, strpos((string)$res->getBody(), '<html>'));
-    }
-
     public function testExceptionOutputBufferingOff()
     {
         $app = $this->appFactory();
@@ -2589,10 +2570,4 @@ end;
         $this->assertEquals('3', (string)$resOut2->getBody());
     }
 
-    protected function skipIfPhp70()
-    {
-        if (version_compare(PHP_VERSION, '7.0', '>=')) {
-            $this->markTestSkipped();
-        }
-    }
 }
