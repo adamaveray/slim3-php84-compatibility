@@ -3,8 +3,12 @@ declare(strict_types=1);
 
 namespace Slim\Tests;
 
+use Prophecy\PhpUnit\ProphecyTrait;
+
 abstract class TestCase extends \PHPUnit\Framework\TestCase
 {
+    use ProphecyTrait;
+
     final protected function assertAttributeContains(mixed $expected, string $property, object $object): void
     {
         $this->runAttributeAssertions($object, $property, static function (mixed $value) use ($expected): void {
