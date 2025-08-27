@@ -223,7 +223,6 @@ class CookiesTest extends \Slim\Tests\TestCase
         $cookies = new Cookies();
         $class = new ReflectionClass($cookies);
         $method = $class->getMethod('toHeader');
-        $method->setAccessible(true);
         $properties = [
             'name' => 'test',
             'properties' => [

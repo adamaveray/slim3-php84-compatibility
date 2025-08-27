@@ -2137,7 +2137,6 @@ class AppTest extends \Slim\Tests\TestCase
     public function testFinalize()
     {
         $method = new ReflectionMethod('Slim\App', 'finalize');
-        $method->setAccessible(true);
 
         $response = new Response();
         $response->getBody()->write('foo');
@@ -2151,7 +2150,6 @@ class AppTest extends \Slim\Tests\TestCase
     public function testFinalizeWithoutBody()
     {
         $method = new ReflectionMethod('Slim\App', 'finalize');
-        $method->setAccessible(true);
 
         $response = $method->invoke(new App(), new Response(304));
 
@@ -2216,7 +2214,6 @@ class AppTest extends \Slim\Tests\TestCase
     public function testOmittingContentLength()
     {
         $method = new ReflectionMethod('Slim\App', 'finalize');
-        $method->setAccessible(true);
 
         $response = new Response();
         $response->getBody()->write('foo');
@@ -2234,7 +2231,6 @@ class AppTest extends \Slim\Tests\TestCase
         $this->expectOutputString('test'); // needed to avoid risky test warning
         echo "test";
         $method = new ReflectionMethod('Slim\App', 'finalize');
-        $method->setAccessible(true);
 
         $response = new Response();
         $response->getBody()->write('foo');
@@ -2314,7 +2310,6 @@ class AppTest extends \Slim\Tests\TestCase
     public function testIsEmptyResponseWithEmptyMethod()
     {
         $method = new ReflectionMethod('Slim\App', 'isEmptyResponse');
-        $method->setAccessible(true);
 
         $response = new Response();
         $response = $response->withStatus(204);
@@ -2326,7 +2321,6 @@ class AppTest extends \Slim\Tests\TestCase
     public function testIsEmptyResponseWithoutEmptyMethod()
     {
         $method = new ReflectionMethod('Slim\App', 'isEmptyResponse');
-        $method->setAccessible(true);
 
         /** @var Response $response */
         $response = $this->getMockBuilder(ResponseInterface::class)->getMock();
@@ -2340,7 +2334,6 @@ class AppTest extends \Slim\Tests\TestCase
     public function testIsHeadRequestWithGetRequest()
     {
         $method = new ReflectionMethod('Slim\App', 'isHeadRequest');
-        $method->setAccessible(true);
 
         /** @var Request $request */
         $request = $this->getMockBuilder(RequestInterface::class)->getMock();
@@ -2354,7 +2347,6 @@ class AppTest extends \Slim\Tests\TestCase
     public function testIsHeadRequestWithHeadRequest()
     {
         $method = new ReflectionMethod('Slim\App', 'isHeadRequest');
-        $method->setAccessible(true);
 
         /** @var Request $request */
         $request = $this->getMockBuilder(RequestInterface::class)->getMock();
@@ -2369,7 +2361,6 @@ class AppTest extends \Slim\Tests\TestCase
     {
         $this->skipIfPhp70();
         $method = new ReflectionMethod('Slim\App', 'handlePhpError');
-        $method->setAccessible(true);
 
         $throwable = $this->getMock(
             '\Throwable',

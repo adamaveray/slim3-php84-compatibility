@@ -231,7 +231,6 @@ class RouterTest extends \Slim\Tests\TestCase
     {
         $class = new ReflectionClass($this->router);
         $method = $class->getMethod('createDispatcher');
-        $method->setAccessible(true);
         $this->assertInstanceOf('\FastRoute\Dispatcher', $method->invoke($this->router));
     }
 
@@ -384,7 +383,6 @@ class RouterTest extends \Slim\Tests\TestCase
         $this->router->setCacheFile($cacheFile);
         $class = new ReflectionClass($this->router);
         $method = $class->getMethod('createDispatcher');
-        $method->setAccessible(true);
 
         $dispatcher = $method->invoke($this->router);
         $this->assertInstanceOf('\FastRoute\Dispatcher', $dispatcher);
@@ -397,7 +395,6 @@ class RouterTest extends \Slim\Tests\TestCase
 
         $class = new ReflectionClass($router2);
         $method = $class->getMethod('createDispatcher');
-        $method->setAccessible(true);
 
         $dispatcher2 = $method->invoke($this->router);
         $result = $dispatcher2->dispatch('GET', '/hello/josh/lockhart');
@@ -414,7 +411,6 @@ class RouterTest extends \Slim\Tests\TestCase
     {
         $class = new ReflectionClass($this->router);
         $method = $class->getMethod('createDispatcher');
-        $method->setAccessible(true);
 
         $dispatcher = $method->invoke($this->router);
         $dispatcher2 = $method->invoke($this->router);

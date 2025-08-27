@@ -33,7 +33,6 @@ class AbstractHandlerTest extends \Slim\Tests\TestCase
         $reflectionProperty->setValue($abstractHandler, $newTypes);
 
         $method = $class->getMethod('determineContentType');
-        $method->setAccessible(true);
 
         $return = $method->invoke($abstractHandler, $req);
 
@@ -57,7 +56,6 @@ class AbstractHandlerTest extends \Slim\Tests\TestCase
         // provide access to the determineContentType() as it's a protected method
         $class = new ReflectionClass(AbstractHandler::class);
         $method = $class->getMethod('determineContentType');
-        $method->setAccessible(true);
 
         // use a mock object here as AbstractHandler cannot be directly instantiated
         $abstractHandler = $this->getMockForAbstractClass(AbstractHandler::class);
