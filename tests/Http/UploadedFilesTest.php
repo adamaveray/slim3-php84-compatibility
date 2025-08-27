@@ -170,13 +170,10 @@ class UploadedFilesTest extends \Slim\Tests\TestCase
         return $uploadedFile;
     }
 
-    /**
-     * @depends testMoveTo
-     *
-     * @param UploadedFile $uploadedFile
-     */
-    public function testMoveToCannotBeDoneTwice(UploadedFile $uploadedFile)
+    public function testMoveToCannotBeDoneTwice()
     {
+        $uploadedFile = $this->generateNewTmpFile();
+
         $tempName = uniqid('file-');
         $path = sys_get_temp_dir() . DIRECTORY_SEPARATOR . $tempName;
         $uploadedFile->moveTo($path);
