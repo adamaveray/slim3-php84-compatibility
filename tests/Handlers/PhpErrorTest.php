@@ -15,7 +15,7 @@ use Slim\Http\Response;
 use Throwable;
 use UnexpectedValueException;
 
-class PhpErrorTest extends \PHPUnit\Framework\TestCase
+class PhpErrorTest extends \Slim\Tests\TestCase
 {
     public function phpErrorProvider()
     {
@@ -78,7 +78,7 @@ class PhpErrorTest extends \PHPUnit\Framework\TestCase
 
         $req = $this->getMockBuilder('Slim\Http\Request')->disableOriginalConstructor()->getMock();
 
-        $this->setExpectedException('\UnexpectedValueException');
+        $this->expectException('\UnexpectedValueException');
         $errorMock->__invoke($req, new Response(), new Exception());
     }
 

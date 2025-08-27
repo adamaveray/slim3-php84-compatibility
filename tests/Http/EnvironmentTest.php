@@ -9,7 +9,7 @@ namespace Slim\Tests\Http;
 
 use Slim\Http\Environment;
 
-class EnvironmentTest extends \PHPUnit\Framework\TestCase
+class EnvironmentTest extends \Slim\Tests\TestCase
 {
     /**
      * Server settings for the default HTTP request

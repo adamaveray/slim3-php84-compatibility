@@ -12,7 +12,7 @@ use Slim\Handlers\NotAllowed;
 use Slim\Http\Request;
 use Slim\Http\Response;
 
-class NotAllowedTest extends \PHPUnit\Framework\TestCase
+class NotAllowedTest extends \Slim\Tests\TestCase
 {
     public function invalidMethodProvider()
     {
@@ -63,7 +63,7 @@ class NotAllowedTest extends \PHPUnit\Framework\TestCase
         $errorMock->method('determineContentType')
             ->will($this->returnValue('unknown/type'));
 
-        $this->setExpectedException('\UnexpectedValueException');
+        $this->expectException('\UnexpectedValueException');
         $errorMock->__invoke($this->getRequest('GET', 'unknown/type'), new Response(), ['POST']);
     }
 

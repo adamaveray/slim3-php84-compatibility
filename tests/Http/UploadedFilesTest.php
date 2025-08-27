@@ -16,7 +16,7 @@ use Slim\Http\Stream;
 use Slim\Http\UploadedFile;
 use Slim\Http\Uri;
 
-class UploadedFilesTest extends \PHPUnit\Framework\TestCase
+class UploadedFilesTest extends \Slim\Tests\TestCase
 {
     static private $filename = './phpUxcOty';
 
@@ -146,7 +146,7 @@ class UploadedFilesTest extends \PHPUnit\Framework\TestCase
     {
         $tempName = uniqid('file-');
         $path = 'some_random_dir' . DIRECTORY_SEPARATOR . $tempName;
-        $this->setExpectedException('\InvalidArgumentException');
+        $this->expectException('\InvalidArgumentException');
         $uploadedFile->moveTo($path);
     }
 
@@ -174,8 +174,6 @@ class UploadedFilesTest extends \PHPUnit\Framework\TestCase
      * @depends testMoveTo
      *
      * @param UploadedFile $uploadedFile
-     *
-     * @expectedException RuntimeException
      */
     public function testMoveToCannotBeDoneTwice(UploadedFile $uploadedFile)
     {
@@ -185,6 +183,7 @@ class UploadedFilesTest extends \PHPUnit\Framework\TestCase
         $this->assertFileExists($path);
         unlink($path);
 
+        $this->expectException(\RuntimeException::class);
         $uploadedFile->moveTo($path);
     }
 
@@ -197,7 +196,7 @@ class UploadedFilesTest extends \PHPUnit\Framework\TestCase
      */
     public function testMoveToAgain(UploadedFile $uploadedFile)
     {
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
 
         $tempName = uniqid('file-');
         $path = sys_get_temp_dir() . DIRECTORY_SEPARATOR . $tempName;
@@ -213,7 +212,7 @@ class UploadedFilesTest extends \PHPUnit\Framework\TestCase
      */
     public function testMovedStream($uploadedFile)
     {
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
 
         $uploadedFile->getStream();
     }

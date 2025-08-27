@@ -43,7 +43,7 @@ function header($value, $replace = true)
     \Slim\header($value, $replace);
 }
 
-class AppTest extends \PHPUnit\Framework\TestCase
+class AppTest extends \Slim\Tests\TestCase
 {
     public function setUp(): void
     {
@@ -68,7 +68,8 @@ class AppTest extends \PHPUnit\Framework\TestCase
 
     public function testContainerInterfaceException()
     {
-        $this->setExpectedException('InvalidArgumentException', 'Expected a ContainerInterface');
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Expected a ContainerInterface');
         $app = new App('');
     }
 
@@ -1032,14 +1033,14 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $this->assertInstanceOf('\Psr\Http\Message\ResponseInterface', $resOut);
         $this->assertEquals(405, (string)$resOut->getStatusCode());
         $this->assertEquals(['GET'], $resOut->getHeader('Allow'));
-        $this->assertContains(
+        $this->assertStringContainsString(
             '<p>Method not allowed. Must be one of: <strong>GET</strong></p>',
             (string)$resOut->getBody()
         );
 
         // now test that exception is raised if the handler isn't registered
         unset($app->getContainer()['notAllowedHandler']);
-        $this->setExpectedException('Slim\Exception\MethodNotAllowedException');
+        $this->expectException('Slim\Exception\MethodNotAllowedException');
         $app($req, $res);
     }
 
@@ -1249,7 +1250,7 @@ class AppTest extends \PHPUnit\Framework\TestCase
 
         // now test that exception is raised if the handler isn't registered
         unset($app->getContainer()['notFoundHandler']);
-        $this->setExpectedException('Slim\Exception\NotFoundException');
+        $this->expectException('Slim\Exception\NotFoundException');
         $app($req, $res);
     }
 
@@ -1316,7 +1317,7 @@ class AppTest extends \PHPUnit\Framework\TestCase
 
         $app->get('/foo', 'foo:bar');
 
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
 
         // Invoke app
         $app($req, $res);
@@ -1890,7 +1891,7 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $resOut = $app->run(true);
 
         $this->assertEquals(500, $resOut->getStatusCode());
-        $this->assertNotRegExp('/.*middleware exception.*/', (string)$resOut);
+        $this->assertDoesNotMatchRegularExpression('/.*middleware exception.*/', (string)$resOut);
     }
 
     /**
@@ -1929,7 +1930,7 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $resOut = $app->run(true);
 
         $this->assertEquals(500, $resOut->getStatusCode());
-        $this->assertNotRegExp('/.*middleware exception.*/', (string)$resOut);
+        $this->assertDoesNotMatchRegularExpression('/.*middleware exception.*/', (string)$resOut);
     }
 
     /**
@@ -1958,9 +1959,6 @@ class AppTest extends \PHPUnit\Framework\TestCase
         return $app;
     }
 
-    /**
-     * @expectedException Exception
-     */
     public function testRunExceptionNoHandler()
     {
         $app = $this->appFactory();
@@ -1974,6 +1972,8 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $app->add(function ($req, $res, $args) {
             throw new Exception();
         });
+
+        $this->expectException(\Exception::class);
         $res = $app->run(true);
     }
 
@@ -2030,9 +2030,6 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals(404, $res->getStatusCode());
     }
 
-    /**
-     * @expectedException \Slim\Exception\NotFoundException
-     */
     public function testRunNotFoundWithoutHandler()
     {
         $app = $this->appFactory();
@@ -2045,6 +2042,8 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $app->add(function ($req, $res, $args) {
             throw new NotFoundException($req, $res);
         });
+
+        $this->expectException(\Slim\Exception\NotFoundException::class);
         $res = $app->run(true);
     }
 
@@ -2063,9 +2062,6 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals(405, $res->getStatusCode());
     }
 
-    /**
-     * @expectedException \Slim\Exception\MethodNotAllowedException
-     */
     public function testRunNotAllowedWithoutHandler()
     {
         $app = $this->appFactory();
@@ -2078,6 +2074,8 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $app->add(function ($req, $res, $args) {
             throw new MethodNotAllowedException($req, $res, ['POST']);
         });
+
+        $this->expectException(\Slim\Exception\MethodNotAllowedException::class);
         $res = $app->run(true);
     }
 
@@ -2133,7 +2131,7 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $resOut = $app->run(true);
 
         $this->assertEquals(500, $resOut->getStatusCode());
-        $this->assertRegExp('/.*middleware exception.*/', (string)$resOut);
+        $this->assertMatchesRegularExpression('/.*middleware exception.*/', (string)$resOut);
     }
 
     public function testFinalize()
@@ -2185,9 +2183,6 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $this->assertSame(404, $response->getStatusCode());
     }
 
-    /**
-     * @expectedException BadMethodCallException
-     */
     public function testCallingFromContainerNotCallable()
     {
         $settings = [
@@ -2196,25 +2191,25 @@ class AppTest extends \PHPUnit\Framework\TestCase
             }
         ];
         $app = new App($settings);
+
+        $this->expectException(\BadMethodCallException::class);
         $app->foo('bar');
     }
 
-    /**
-     * @expectedException BadMethodCallException
-     */
     public function testCallingAnUnknownContainerCallableThrows()
     {
         $app = new App();
+
+        $this->expectException(\BadMethodCallException::class);
         $app->foo('bar');
     }
 
-    /**
-     * @expectedException BadMethodCallException
-     */
     public function testCallingAnUncallableContainerKeyThrows()
     {
         $app = new App();
         $app->getContainer()['bar'] = 'foo';
+
+        $this->expectException(\BadMethodCallException::class);
         $app->foo('bar');
     }
 
@@ -2234,10 +2229,6 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $this->assertFalse($response->hasHeader('Content-Length'));
     }
 
-    /**
-     * @expectedException RuntimeException
-     * @expectedExceptionMessage Unexpected data in output buffer
-     */
     public function testForUnexpectedDataInOutputBuffer()
     {
         $this->expectOutputString('test'); // needed to avoid risky test warning
@@ -2251,6 +2242,9 @@ class AppTest extends \PHPUnit\Framework\TestCase
         $app = new App();
         $container = $app->getContainer();
         $container['settings']['addContentLengthHeader'] = true;
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Unexpected data in output buffer');
         $response = $method->invoke($app, $response);
     }
 

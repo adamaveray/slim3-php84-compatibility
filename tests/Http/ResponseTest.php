@@ -14,7 +14,7 @@ use Slim\Http\Body;
 use Slim\Http\Headers;
 use Slim\Http\Response;
 
-class ResponseTest extends \PHPUnit\Framework\TestCase
+class ResponseTest extends \Slim\Tests\TestCase
 {
     public function testConstructorWithDefaultArgs()
     {
@@ -75,22 +75,18 @@ class ResponseTest extends \PHPUnit\Framework\TestCase
         $this->assertAttributeEquals(302, 'status', $clone);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testWithStatusInvalidStatusCodeThrowsException()
     {
         $response = new Response();
+        $this->expectException(\InvalidArgumentException::class);
         $response->withStatus(800);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     * @expectedExceptionMessage ReasonPhrase must be a string
-     */
     public function testWithStatusInvalidReasonPhraseThrowsException()
     {
         $response = new Response();
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('ReasonPhrase must be a string');
         $response->withStatus(200, null);
     }
 
@@ -108,13 +104,11 @@ class ResponseTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('Not Found', $response->getReasonPhrase());
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     * @expectedExceptionMessage ReasonPhrase must be supplied for this code
-     */
     public function testMustSetReasonPhraseForUnrecognisedCode()
     {
         $response = new Response();
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('ReasonPhrase must be supplied for this code');
         $response = $response->withStatus(199);
     }
 
@@ -318,15 +312,13 @@ class ResponseTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($response->getStatusCode(), 201);
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testWithInvalidJsonThrowsException()
     {
         $data = ['foo' => 'bar'.chr(233)];
         $this->assertEquals('bar'.chr(233), $data['foo']);
 
         $response = new Response();
+        $this->expectException(\RuntimeException::class);
         $response->withJson($data, 200);
 
         // Safety net: this assertion should not occur, since the RuntimeException

@@ -13,7 +13,7 @@ use Slim\Http\Request;
 use Slim\Http\Response;
 use Slim\Http\Uri;
 
-class NotFoundTest extends \PHPUnit\Framework\TestCase
+class NotFoundTest extends \Slim\Tests\TestCase
 {
     public function notFoundProvider()
     {
@@ -52,7 +52,7 @@ class NotFoundTest extends \PHPUnit\Framework\TestCase
 
         $req = $this->getMockBuilder('Slim\Http\Request')->disableOriginalConstructor()->getMock();
 
-        $this->setExpectedException('\UnexpectedValueException');
+        $this->expectException('\UnexpectedValueException');
         $errorMock->__invoke($req, new Response(), ['POST']);
     }
 

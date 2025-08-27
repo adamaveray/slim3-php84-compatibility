@@ -13,7 +13,7 @@ use RuntimeException;
 use Slim\Http\Uri;
 use Slim\Router;
 
-class RouterTest extends \PHPUnit\Framework\TestCase
+class RouterTest extends \Slim\Tests\TestCase
 {
     /**
      * @var Router
@@ -66,10 +66,6 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         $this->assertAttributeEquals('/prefix/hello/{first}/{last}', 'pattern', $route);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     * @expectedExceptionMessage Route pattern must be a string
-     */
     public function testMapWithInvalidPatternType()
     {
         $methods = ['GET'];
@@ -77,6 +73,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         $callable = function ($request, $response, $args) {
         };
 
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Route pattern must be a string');
         $this->router->map($methods, $pattern, $callable);
     }
 
@@ -195,9 +193,6 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         );
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testPathForWithMissingSegmentData()
     {
         $methods = ['GET'];
@@ -208,12 +203,10 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         $route = $this->router->map($methods, $pattern, $callable);
         $route->setName('foo');
 
+        $this->expectException(\InvalidArgumentException::class);
         $this->router->pathFor('foo', ['last' => 'lockhart']);
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testPathForRouteNotExists()
     {
         $methods = ['GET'];
@@ -224,14 +217,13 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         $route = $this->router->map($methods, $pattern, $callable);
         $route->setName('foo');
 
+        $this->expectException(\RuntimeException::class);
         $this->router->pathFor('bar', ['first' => 'josh', 'last' => 'lockhart']);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testSettingInvalidBasePath()
     {
+        $this->expectException(\InvalidArgumentException::class);
         $this->router->setBasePath(['invalid']);
     }
 
@@ -255,9 +247,6 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         $this->assertInstanceOf('\FastRoute\Dispatcher', $prop->getValue($this->router));
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testRemoveRoute()
     {
         $methods = ['GET'];
@@ -307,16 +296,15 @@ class RouterTest extends \PHPUnit\Framework\TestCase
             'buzz'
         );
 
+        $this->expectException(\RuntimeException::class);
         // Exception thrown here, route no longer exists
         $this->router->getNamedRoute($routeToRemove->getName());
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testRouteRemovalNotExists()
     {
         $this->router->setBasePath('/base/path');
+        $this->expectException(\RuntimeException::class);
         $this->router->removeNamedRoute('non-existing-route-name');
     }
 
@@ -353,10 +341,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
 
     public function testSettingInvalidCacheFileValue()
     {
-        $this->setExpectedException(
-            '\InvalidArgumentException',
-            'Router cache file must be a string'
-        );
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Router cache file must be a string');
         $this->router->setCacheFile(['invalid']);
     }
 
@@ -365,8 +351,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         $this->cacheFile = __DIR__ . '/non-readable.cache';
         file_put_contents($this->cacheFile, '<?php return []; ?>');
 
-        $this->setExpectedException(
-            '\RuntimeException',
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage(
             sprintf('Router cache file `%s` is not readable', $this->cacheFile)
         );
 
@@ -377,8 +363,8 @@ class RouterTest extends \PHPUnit\Framework\TestCase
     {
         $cacheFile = __DIR__ . '/non-writable-directory/router.cache';
 
-        $this->setExpectedException(
-            '\RuntimeException',
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage(
             sprintf('Router cache file directory `%s` is not writable', dirname($cacheFile))
         );
 
@@ -435,11 +421,9 @@ class RouterTest extends \PHPUnit\Framework\TestCase
         $this->assertSame($dispatcher2, $dispatcher);
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testLookupRouteThrowsExceptionIfRouteNotFound()
     {
+        $this->expectException(\RuntimeException::class);
         $this->router->lookupRoute("thisIsMissing");
     }
 

@@ -11,7 +11,7 @@ use InvalidArgumentException;
 use Psr\Container\ContainerInterface;
 use Slim\Container;
 
-class ContainerTest extends \PHPUnit\Framework\TestCase
+class ContainerTest extends \Slim\Tests\TestCase
 {
     /**
      * @var Container
@@ -28,19 +28,15 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
         $this->assertInstanceOf('\Slim\Http\Environment', $this->container->get('environment'));
     }
 
-    /**
-     * @expectedException \Slim\Exception\ContainerValueNotFoundException
-     */
     public function testGetWithValueNotFoundError()
     {
+        $this->expectException(\Slim\Exception\ContainerValueNotFoundException::class);
         $this->container->get('foo');
     }
 
     /**
      * Test `get()` throws something that is a ContainerException - typically a NotFoundException, when there is a DI
      * config error
-     *
-     * @expectedException \Slim\Exception\ContainerValueNotFoundException
      */
     public function testGetWithDiConfigErrorThrownAsContainerValueNotFoundException()
     {
@@ -50,14 +46,13 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
                 return $container->get('doesnt-exist');
             }
         ;
+        $this->expectException(\Slim\Exception\ContainerValueNotFoundException::class);
         $container->get('foo');
     }
 
     /**
      * Test `get()` recasts InvalidArgumentException as psr/container exceptions when an error is present
      * in the DI config
-     *
-     * @expectedException \Slim\Exception\ContainerException
      */
     public function testGetWithDiConfigErrorThrownAsInvalidArgumentException()
     {
@@ -67,13 +62,12 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
                 return $container['doesnt-exist'];
             }
         ;
+        $this->expectException(\Slim\Exception\ContainerException::class);
         $container->get('foo');
     }
 
     /**
      * Test `get()` does not recast exceptions which are thrown in a factory closure
-     *
-     * @expectedException InvalidArgumentException
      */
     public function testGetWithErrorThrownByFactoryClosure()
     {
@@ -89,6 +83,7 @@ class ContainerTest extends \PHPUnit\Framework\TestCase
                 call_user_func($invokable);
             }
         ;
+        $this->expectException(\InvalidArgumentException::class);
         $container->get('foo');
     }
 

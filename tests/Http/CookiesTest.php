@@ -13,7 +13,7 @@ use ReflectionProperty;
 use Slim\Http\Cookies;
 use stdClass;
 
-class CookiesTest extends \PHPUnit\Framework\TestCase
+class CookiesTest extends \Slim\Tests\TestCase
 {
     public function testConstructor()
     {
@@ -268,7 +268,7 @@ class CookiesTest extends \PHPUnit\Framework\TestCase
 
     public function testParseHeaderException()
     {
-        $this->setExpectedException(InvalidArgumentException::class);
+        $this->expectException(\InvalidArgumentException::class);
         Cookies::parseHeader(new stdClass);
     }
 }

@@ -11,7 +11,7 @@ use InvalidArgumentException;
 use ReflectionProperty;
 use Slim\Http\Body;
 
-class BodyTest extends \PHPUnit\Framework\TestCase
+class BodyTest extends \Slim\Tests\TestCase
 {
     /**
      * @var string
@@ -59,12 +59,10 @@ class BodyTest extends \PHPUnit\Framework\TestCase
         $this->assertSame($this->stream, $bodyStream->getValue($body));
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testConstructorInvalidStream()
     {
         $this->stream = 'foo';
+        $this->expectException(\InvalidArgumentException::class);
         $body = new Body($this->stream);
     }
 
@@ -197,7 +195,7 @@ class BodyTest extends \PHPUnit\Framework\TestCase
         $bodyStream->setAccessible(true);
         $bodyStream->setValue($body, null);
 
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
         $body->tell();
     }
 
@@ -318,7 +316,7 @@ class BodyTest extends \PHPUnit\Framework\TestCase
         $body = new Body($this->stream);
         $body->detach();
 
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
         $body->seek(10);
     }
 
@@ -338,7 +336,7 @@ class BodyTest extends \PHPUnit\Framework\TestCase
         $body = new Body($this->stream);
         $body->detach();
 
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
         $body->rewind();
     }
 
@@ -356,7 +354,7 @@ class BodyTest extends \PHPUnit\Framework\TestCase
         $body = new Body($this->stream);
         $body->detach();
 
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
         $body->read(10);
     }
 
@@ -378,7 +376,7 @@ class BodyTest extends \PHPUnit\Framework\TestCase
         $body = new Body($this->stream);
         $body->detach();
 
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
         $body->write('foo');
     }
 
@@ -397,7 +395,7 @@ class BodyTest extends \PHPUnit\Framework\TestCase
         $body = new Body($this->stream);
         $body->detach();
 
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
         $body->getContents();
     }
 }

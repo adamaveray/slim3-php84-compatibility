@@ -10,7 +10,7 @@ namespace Slim\Tests\Handlers;
 use ReflectionClass;
 use Slim\Handlers\AbstractHandler;
 
-class AbstractHandlerTest extends \PHPUnit\Framework\TestCase
+class AbstractHandlerTest extends \Slim\Tests\TestCase
 {
     public function testHalfValidContentType()
     {

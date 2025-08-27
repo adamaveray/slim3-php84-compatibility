@@ -11,7 +11,7 @@ use ReflectionProperty;
 use Slim\Http\Environment;
 use Slim\Http\Headers;
 
-class HeadersTest extends \PHPUnit\Framework\TestCase
+class HeadersTest extends \Slim\Tests\TestCase
 {
     public function testCreateFromEnvironment()
     {

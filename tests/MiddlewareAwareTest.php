@@ -15,7 +15,7 @@ use Slim\Http\Response;
 use Slim\Http\Uri;
 use Slim\Tests\Mocks\Stackable;
 
-class MiddlewareAwareTest extends \PHPUnit\Framework\TestCase
+class MiddlewareAwareTest extends \Slim\Tests\TestCase
 {
     public function testSeedsMiddlewareStack()
     {
@@ -100,9 +100,6 @@ class MiddlewareAwareTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('In2In1CenterOut1Out2', (string)$res->getBody());
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testMiddlewareBadReturnValue()
     {
         // Build middleware stack
@@ -127,6 +124,7 @@ class MiddlewareAwareTest extends \PHPUnit\Framework\TestCase
         $response = new Response();
 
         // Invoke call stack
+        $this->expectException(\RuntimeException::class);
         $stack->callMiddlewareStack($request, $response);
     }
 
@@ -159,7 +157,7 @@ class MiddlewareAwareTest extends \PHPUnit\Framework\TestCase
             });
             return $resp;
         });
-        $this->setExpectedException('RuntimeException');
+        $this->expectException(\RuntimeException::class);
         $stack->callMiddlewareStack(
             $this->getMockBuilder('Psr\Http\Message\ServerRequestInterface')->disableOriginalConstructor()->getMock(),
             $this->getMockBuilder('Psr\Http\Message\ResponseInterface')->disableOriginalConstructor()->getMock()
@@ -170,7 +168,7 @@ class MiddlewareAwareTest extends \PHPUnit\Framework\TestCase
     {
         $stack = new Stackable;
         $stack->alternativeSeed();
-        $this->setExpectedException('RuntimeException');
+        $this->expectException(\RuntimeException::class);
         $stack->alternativeSeed();
     }
 }

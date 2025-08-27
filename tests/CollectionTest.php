@@ -10,7 +10,7 @@ namespace Slim\Tests;
 use ReflectionProperty;
 use Slim\Collection;
 
-class CollectionTest extends \PHPUnit\Framework\TestCase
+class CollectionTest extends \Slim\Tests\TestCase
 {
     /**
      * @var Collection

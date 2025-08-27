@@ -21,7 +21,7 @@ use Slim\Http\RequestBody;
 use Slim\Http\UploadedFile;
 use Slim\Http\Uri;
 
-class RequestTest extends \PHPUnit\Framework\TestCase
+class RequestTest extends \Slim\Tests\TestCase
 {
     public function requestFactory($envData = [])
     {
@@ -152,11 +152,9 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $this->assertAttributeEquals("!#$%&'*+.^_`|~09AZ-", 'originalMethod', $request);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testWithMethodInvalid()
     {
+        $this->expectException(\InvalidArgumentException::class);
         $this->requestFactory()->withMethod('B@R');
     }
 
@@ -287,9 +285,6 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('PUT', $request->getMethod());
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testCreateRequestWithInvalidMethodString()
     {
         $uri = Uri::createFromString('https://example.com:443/foo/bar?abc=123');
@@ -297,12 +292,10 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $cookies = [];
         $serverParams = [];
         $body = new RequestBody();
+        $this->expectException(\InvalidArgumentException::class);
         $request = new Request('B@R', $uri, $headers, $cookies, $serverParams, $body);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testCreateRequestWithInvalidMethodOther()
     {
         $uri = Uri::createFromString('https://example.com:443/foo/bar?abc=123');
@@ -310,6 +303,7 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $cookies = [];
         $serverParams = [];
         $body = new RequestBody();
+        $this->expectException(\InvalidArgumentException::class);
         $request = new Request(10, $uri, $headers, $cookies, $serverParams, $body);
     }
 
@@ -465,11 +459,9 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $this->assertAttributeEquals('/test?user=1', 'requestTarget', $clone);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testWithRequestTargetThatHasSpaces()
     {
+        $this->expectException(\InvalidArgumentException::class);
         $this->requestFactory()->withRequestTarget('/test/m ore/stuff?user=1');
     }
 
@@ -1064,9 +1056,6 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals(['abc' => '123'], $request->getParsedBody());
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testGetParsedBodyAsArray()
     {
         $uri = Uri::createFromString('https://example.com:443/foo/bar?abc=123');
@@ -1082,6 +1071,8 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $request->registerMediaTypeParser('application/json', function ($input) {
             return 10; // <-- Return invalid body value
         });
+
+        $this->expectException(\RuntimeException::class);
         $request->getParsedBody(); // <-- Triggers exception
     }
 
@@ -1146,19 +1137,15 @@ class RequestTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($request->getParsedBody());
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testWithParsedBodyInvalid()
     {
+        $this->expectException(\InvalidArgumentException::class);
         $this->requestFactory()->withParsedBody(2);
     }
 
-    /**
-     * @expectedException InvalidArgumentException
-     */
     public function testWithParsedBodyInvalidFalseValue()
     {
+        $this->expectException(\InvalidArgumentException::class);
         $this->requestFactory()->withParsedBody(false);
     }
 

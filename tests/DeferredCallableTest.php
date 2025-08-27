@@ -11,7 +11,7 @@ use Slim\Container;
 use Slim\DeferredCallable;
 use Slim\Tests\Mocks\CallableTest;
 
-class DeferredCallableTest extends \PHPUnit\Framework\TestCase
+class DeferredCallableTest extends \Slim\Tests\TestCase
 {
     public function testItResolvesCallable()
     {

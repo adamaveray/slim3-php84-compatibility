@@ -21,7 +21,7 @@ use Slim\Tests\Mocks\CallableTest;
 use Slim\Tests\Mocks\InvocationStrategyTest;
 use Slim\Tests\Mocks\MiddlewareStub;
 
-class RouteTest extends \PHPUnit\Framework\TestCase
+class RouteTest extends \Slim\Tests\TestCase
 {
     public function routeFactory()
     {
@@ -71,7 +71,7 @@ class RouteTest extends \PHPUnit\Framework\TestCase
     {
         $callable = $this->routeFactory()->getCallable();
 
-        $this->assertInternalType('callable', $callable);
+        $this->assertIsCallable($callable);
     }
 
     public function testArgumentSetting()
@@ -175,7 +175,7 @@ class RouteTest extends \PHPUnit\Framework\TestCase
     {
         $route = $this->routeFactory();
 
-        $this->setExpectedException('InvalidArgumentException');
+        $this->expectException(\InvalidArgumentException::class);
 
         $route->setName(false);
     }
@@ -200,7 +200,7 @@ class RouteTest extends \PHPUnit\Framework\TestCase
     {
         $route = $this->routeFactory();
 
-        $this->setExpectedException('InvalidArgumentException');
+        $this->expectException(\InvalidArgumentException::class);
 
         $route->setOutputBuffering('invalid');
     }
@@ -297,9 +297,6 @@ class RouteTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('foo', (string)$response->getBody());
     }
 
-    /**
-     * @expectedException Exception
-     */
     public function testInvokeWithException()
     {
         $callable = function ($req, $res, $args) {
@@ -316,6 +313,7 @@ class RouteTest extends \PHPUnit\Framework\TestCase
         $request = new Request('GET', $uri, $headers, $cookies, $serverParams, $body);
         $response = new Response;
 
+        $this->expectException(\Exception::class);
         $response = $route->__invoke($request, $response);
     }
 

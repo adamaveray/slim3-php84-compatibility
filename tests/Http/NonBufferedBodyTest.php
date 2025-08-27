@@ -11,7 +11,7 @@ use Slim\Http\NonBufferedBody;
 use Slim\Http\Response;
 use Slim\Tests\Assets\HeaderStack;
 
-class NonBufferedBodyTest extends \PHPUnit\Framework\TestCase
+class NonBufferedBodyTest extends \Slim\Tests\TestCase
 {
     protected function setUp(): void
     {

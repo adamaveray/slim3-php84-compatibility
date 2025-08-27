@@ -10,7 +10,7 @@ namespace Slim\Tests\Http;
 use RuntimeException;
 use Slim\Http\Stream;
 
-class StreamTest extends \PHPUnit\Framework\TestCase
+class StreamTest extends \Slim\Tests\TestCase
 {
     /**
      * @var resource pipe stream file handle
@@ -57,33 +57,27 @@ class StreamTest extends \PHPUnit\Framework\TestCase
         $this->assertFalse($this->pipeStream->isSeekable());
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testCannotSeekPipe()
     {
         $this->openPipeStream();
 
+        $this->expectException(\RuntimeException::class);
         $this->pipeStream->seek(0);
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testCannotTellPipe()
     {
         $this->openPipeStream();
 
+        $this->expectException(\RuntimeException::class);
         $this->pipeStream->tell();
     }
 
-    /**
-     * @expectedException RuntimeException
-     */
     public function testCannotRewindPipe()
     {
         $this->openPipeStream();
 
+        $this->expectException(\RuntimeException::class);
         $this->pipeStream->rewind();
     }
 
