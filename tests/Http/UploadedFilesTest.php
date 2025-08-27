@@ -18,9 +18,9 @@ use Slim\Http\Uri;
 
 class UploadedFilesTest extends \Slim\Tests\TestCase
 {
-    static private $filename = './phpUxcOty';
+    private static $filename = './phpUxcOty';
 
-    static private $tmpFiles = ['./phpUxcOty'];
+    private static $tmpFiles = ['./phpUxcOty'];
 
     public static function setUpBeforeClass(): void
     {

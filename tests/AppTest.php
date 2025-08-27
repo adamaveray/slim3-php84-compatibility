@@ -2569,5 +2569,4 @@ end;
         $this->assertInstanceOf('\Psr\Http\Message\ResponseInterface', $resOut2);
         $this->assertEquals('3', (string)$resOut2->getBody());
     }
-
 }
