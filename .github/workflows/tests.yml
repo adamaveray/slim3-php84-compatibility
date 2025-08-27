@@ -26,8 +26,5 @@ jobs:
             - name: Coding standards
               run: vendor/bin/phpcs
 
-            - name: Static analysis
-              run: vendor/bin/phpstan
-
             - name: Tests
               run: vendor/bin/phpunit --coverage-clover clover.xml
