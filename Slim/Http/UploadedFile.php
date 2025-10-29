@@ -180,7 +180,7 @@ class UploadedFile implements UploadedFileInterface
      *
      * @throws RuntimeException in cases when no stream is available or can be created.
      */
-    public function getStream()
+    public function getStream(): StreamInterface
     {
         if ($this->moved) {
             throw new RuntimeException(sprintf('Uploaded file %s has already been moved', $this->name));
@@ -225,7 +225,7 @@ class UploadedFile implements UploadedFileInterface
      * @throws InvalidArgumentException If the $path specified is invalid.
      * @throws RuntimeException On any error during the move operation or on the second subsequent call to the method.
      */
-    public function moveTo($targetPath)
+    public function moveTo(string $targetPath): void
     {
         if ($this->moved) {
             throw new RuntimeException('Uploaded file already moved');
@@ -275,7 +275,7 @@ class UploadedFile implements UploadedFileInterface
      *
      * @return int
      */
-    public function getError()
+    public function getError(): int
     {
         return $this->error;
     }
@@ -292,7 +292,7 @@ class UploadedFile implements UploadedFileInterface
      *
      * @return string|null
      */
-    public function getClientFilename()
+    public function getClientFilename(): ?string
     {
         return $this->name;
     }
@@ -309,7 +309,7 @@ class UploadedFile implements UploadedFileInterface
      *
      * @return string|null
      */
-    public function getClientMediaType()
+    public function getClientMediaType(): ?string
     {
         return $this->type;
     }
@@ -323,7 +323,7 @@ class UploadedFile implements UploadedFileInterface
      *
      * @return int|null
      */
-    public function getSize()
+    public function getSize(): ?int
     {
         return $this->size;
     }
