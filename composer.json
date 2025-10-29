@@ -33,7 +33,7 @@
         "ext-libxml": "*",
         "ext-simplexml": "*",
         "pimple/pimple": "^3.0",
-        "psr/http-message": "^1.0",
+        "psr/http-message": "^1.0 || ^2.0",
         "nikic/fast-route": "^1.0",
         "psr/container": "^1.0"
     },
